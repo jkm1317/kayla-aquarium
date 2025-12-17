@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Aquarium">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#00d4ff">
+    <meta name="description" content="Feed fish, collect babies, and build your dream aquarium!">
+
+    <title>Kayla's Aquarium</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <h1 class="title">Kayla's Aquarium</h1>
+
+        <div class="game-container">
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="coins">
+                    <span class="coin-icon">🪙</span>
+                    <span id="coinCount">100</span>
+                </div>
+                <div class="food-supply">
+                    <span class="food-icon">🍞</span>
+                    <span id="foodCount">10</span>
+                </div>
+                <div class="fish-count">
+                    <span class="fish-icon">🐠</span>
+                    <span id="fishCount">0</span>
+                </div>
+            </div>
+
+            <!-- Aquarium Tank -->
+            <div class="aquarium" id="aquarium">
+                <div class="water-surface"></div>
+                <div class="bubbles" id="bubbles"></div>
+                <div class="sand"></div>
+                <div class="decorations" id="decorations"></div>
+                <div class="fish-container" id="fishContainer"></div>
+                <div class="food-particles" id="foodParticles"></div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <button class="action-btn feed-btn" id="feedBtn">
+                    <span>🍞</span> Feed Fish
+                </button>
+                <button class="action-btn shop-btn" id="shopBtn">
+                    <span>🛒</span> Shop
+                </button>
+                <button class="action-btn decor-btn" id="decorBtn">
+                    <span>🪸</span> Decorate
+                </button>
+            </div>
+        </div>
+
+        <!-- Shop Modal -->
+        <div class="modal" id="shopModal" style="display: none;">
+            <div class="modal-content">
+                <h2>Fish Shop</h2>
+                <div class="shop-items" id="shopItems"></div>
+                <button class="close-btn" id="closeShop">Close</button>
+            </div>
+        </div>
+
+        <!-- Decoration Modal -->
+        <div class="modal" id="decorModal" style="display: none;">
+            <div class="modal-content">
+                <h2>Decorations</h2>
+                <div class="shop-items" id="decorItems"></div>
+                <button class="close-btn" id="closeDecor">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

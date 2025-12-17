@@ -1,0 +1,607 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard', cursive;
+    background: linear-gradient(180deg, #1a3a5c 0%, #0d2137 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-wrapper {
+    text-align: center;
+}
+
+.title {
+    color: #00d4ff;
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px #00d4ff, 3px 3px 0 #006080;
+    margin-bottom: 20px;
+}
+
+/* === STATS BAR === */
+.stats-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 30px;
+    background: linear-gradient(180deg, #2a5a7a 0%, #1a3a5a 100%);
+    border-radius: 15px 15px 0 0;
+    border: 3px solid #00d4ff;
+    border-bottom: none;
+}
+
+.stats-bar > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.3rem;
+    color: #fff;
+    font-weight: bold;
+}
+
+.coin-icon { font-size: 1.5rem; }
+.food-icon { font-size: 1.5rem; }
+.fish-icon { font-size: 1.5rem; }
+
+/* === AQUARIUM === */
+.aquarium {
+    width: 800px;
+    height: 450px;
+    background: linear-gradient(180deg,
+        #0077be 0%,
+        #005a8c 30%,
+        #004466 60%,
+        #003352 100%);
+    border: 6px solid #00d4ff;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 100px rgba(0, 212, 255, 0.2),
+        0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Water surface effect */
+.water-surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%);
+    animation: waterWave 3s ease-in-out infinite;
+}
+
+@keyframes waterWave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+/* Sandy bottom */
+.sand {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: linear-gradient(180deg, #c2a366 0%, #a08050 100%);
+    border-top: 3px solid #d4b87a;
+}
+
+.sand::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 20px,
+        rgba(255, 255, 255, 0.1) 20px,
+        rgba(255, 255, 255, 0.1) 22px
+    );
+}
+
+/* === BUBBLES === */
+.bubble {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%,
+        rgba(255, 255, 255, 0.8),
+        rgba(255, 255, 255, 0.2));
+    border-radius: 50%;
+    animation: bubbleRise linear forwards;
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-450px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* === FISH === */
+.fish {
+    position: absolute;
+    transition: none;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.fish:hover {
+    filter: brightness(1.2);
+}
+
+.fish.eating {
+    animation: fishEat 0.3s ease-out;
+}
+
+@keyframes fishEat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Baby fish - much smaller than adults! */
+.baby-fish {
+    transform: scale(0.35) !important;
+    cursor: pointer !important;
+}
+
+.baby-fish:hover {
+    transform: scale(0.45) !important;
+    filter: brightness(1.3) drop-shadow(0 0 10px gold);
+}
+
+/* Sell tags for all fish */
+.sell-tag {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #ffd700 0%, #ff8c00 100%);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    z-index: 20;
+}
+
+.sell-tag.hidden {
+    display: none;
+}
+
+/* Adult fish are sellable too */
+.fish {
+    cursor: pointer;
+}
+
+.fish.sold {
+    animation: soldFish 0.3s ease-out forwards;
+}
+
+.baby-fish.sold {
+    animation: soldFish 0.3s ease-out forwards;
+}
+
+@keyframes soldFish {
+    0% { transform: scale(0.6); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Growing up animation */
+.baby-fish.growing {
+    animation: growUp 0.5s ease-out forwards !important;
+}
+
+@keyframes growUp {
+    0% { transform: scale(0.35); filter: brightness(1); }
+    50% { transform: scale(0.8); filter: brightness(1.5) drop-shadow(0 0 20px gold); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+.fish-body {
+    position: relative;
+    font-size: 40px;
+    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.fish.facing-left .fish-body {
+    transform: scaleX(-1);
+}
+
+/* Fish swimming animation */
+.fish {
+    animation: fishSwim 2s ease-in-out infinite;
+}
+
+@keyframes fishSwim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* === FOOD PARTICLES === */
+.food {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #ffd700, #ff8c00);
+    border-radius: 50%;
+    z-index: 15;
+    box-shadow: 0 0 5px #ffd700;
+    pointer-events: none;
+}
+
+/* === DECORATIONS === */
+.decoration {
+    position: absolute;
+    bottom: 50px;
+    z-index: 5;
+    cursor: grab;
+}
+
+.decoration:hover {
+    filter: brightness(1.2);
+}
+
+.decoration .sell-tag {
+    bottom: -25px;
+}
+
+.decor-coral {
+    font-size: 50px;
+}
+
+.decor-plant {
+    font-size: 60px;
+}
+
+.decor-rock {
+    font-size: 45px;
+}
+
+.decor-chest {
+    font-size: 40px;
+}
+
+/* Custom pirate treasure chest look */
+.decor-chest .decor-emoji {
+    display: inline-block;
+    position: relative;
+}
+
+.decor-chest .decor-emoji::before {
+    content: '🏴‍☠️';
+    position: absolute;
+    font-size: 20px;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.decor-castle {
+    font-size: 70px;
+}
+
+.decor-shell {
+    font-size: 35px;
+}
+
+/* Decoration sway animation */
+.decor-plant {
+    animation: plantSway 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes plantSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+/* === CONTROL PANEL === */
+.control-panel {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(180deg, #1a3a5a 0%, #2a5a7a 100%);
+    border-radius: 0 0 15px 15px;
+    border: 3px solid #00d4ff;
+    border-top: none;
+}
+
+.action-btn {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    background: linear-gradient(180deg, #00a8cc 0%, #006080 100%);
+    color: white;
+    border: 3px solid #00d4ff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn span {
+    font-size: 1.5rem;
+}
+
+/* === MODALS === */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: linear-gradient(180deg, #2a5a7a 0%, #1a3a5a 100%);
+    padding: 30px;
+    border-radius: 20px;
+    border: 4px solid #00d4ff;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.shop-item {
+    background: linear-gradient(180deg, #004466 0%, #003352 100%);
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #006080;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    text-align: center;
+}
+
+.shop-item:hover {
+    transform: scale(1.05);
+    border-color: #00d4ff;
+}
+
+.shop-item.owned {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.shop-item-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.shop-item-name {
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.shop-item-price {
+    color: #ffd700;
+    font-size: 0.9rem;
+}
+
+.close-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    background: linear-gradient(180deg, #ff6b6b 0%, #c0392b 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.close-btn:hover {
+    transform: scale(1.02);
+}
+
+/* === NOTIFICATIONS === */
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #2a5a7a 0%, #1a3a5a 100%);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 10px;
+    border: 2px solid #00d4ff;
+    z-index: 2000;
+    animation: notifySlide 0.3s ease-out;
+}
+
+@keyframes notifySlide {
+    from {
+        transform: translateX(-50%) translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* === FLOATING TEXT === */
+.floating-text {
+    position: absolute;
+    color: #ffd700;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 2px rgba(0,0,0,0.5);
+    pointer-events: none;
+    z-index: 100;
+    animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 850px) {
+    .title {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .aquarium {
+        width: 95vw;
+        height: 55vh;
+        max-width: 100%;
+    }
+
+    .stats-bar {
+        padding: 10px 15px;
+        font-size: 1rem;
+    }
+
+    .stats-bar > div {
+        font-size: 1rem;
+        gap: 5px;
+    }
+
+    .control-panel {
+        padding: 10px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    .action-btn span {
+        font-size: 1.2rem;
+    }
+
+    .fish-body {
+        font-size: 30px;
+    }
+
+    .modal-content {
+        max-width: 95vw;
+        padding: 20px;
+        max-height: 85vh;
+    }
+
+    .shop-items {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .shop-item {
+        padding: 10px;
+    }
+
+    .shop-item-icon {
+        font-size: 30px;
+    }
+
+    .shop-item-name {
+        font-size: 0.9rem;
+    }
+
+    .shop-item-price {
+        font-size: 0.8rem;
+    }
+}
+
+/* Landscape phone orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+    .title {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+    }
+
+    .aquarium {
+        height: 50vh;
+    }
+
+    .stats-bar {
+        padding: 5px 15px;
+    }
+
+    .control-panel {
+        padding: 5px;
+    }
+
+    .action-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Touch-friendly: larger tap targets */
+@media (pointer: coarse) {
+    .fish, .baby-fish {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .sell-tag {
+        font-size: 12px;
+        padding: 4px 10px;
+    }
+
+    .shop-item {
+        min-height: 80px;
+    }
+}
